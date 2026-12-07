@@ -18,7 +18,9 @@ TEL = "+4746938750"
 TEL_SHOW = "46 93 87 50"
 MAIL = "info@noedesign.no"
 LINKEDIN = "https://www.linkedin.com/company/noedesign"
-VERSION = "90"
+VERSION = "91"
+# Google Search Console: verdien fra HTML-taggen (content="…"). Tom = ingen tagg.
+GSC_TOKEN = ""
 
 IMG_WIDTHS = {}
 for f in (PUB / "img").glob("*.webp"):
@@ -202,6 +204,8 @@ def page(path, title, desc, body, page_id, ld=None, noindex=False, og=None, scri
                       if re.search(r"<h1[^>]*>.*?<em>", body, re.S) else "")
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     robots = '<meta name="robots" content="noindex, follow">' if noindex else ""
+    if GSC_TOKEN and path == "/":
+        robots += f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">\n'
     return f'''<!doctype html>
 <html lang="no">
 <head>

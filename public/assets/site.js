@@ -102,6 +102,22 @@
     }
   }
 
+  /* «Endre samtykke» på personvernsiden: glemmer valget, sletter Google-informasjonskapslene og viser banneret igjen */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-consent-reset]");
+    if (!b) return;
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl)/.test(n)) return;
+      ["", "; domain=" + host, "; domain=." + host].forEach(function (d) {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+    location.reload();
+  });
+
   /* Bildeserie i toppen av forsiden: bytter hvert 5. sekund, pauser ved hover/fokus og når fanen er skjult */
   var rot = document.querySelector(".rotator");
   if (rot) {
