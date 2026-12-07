@@ -817,7 +817,8 @@ def personvern(c):
     <h2 class="h-m">Booking</h2>
     <p>Booking av samtale skjer hos Calendly. Da gjelder Calendly sine vilkår for opplysningene du gir der.</p>
     <h2 class="h-m">Informasjonskapsler og måling</h2>
-    <p>Nettsiden bruker bare måling (Google Analytics og Google Ads) hvis du har godtatt det. Du kan når som helst trekke samtykket ved å slette informasjonskapslene for nettstedet i nettleseren din.</p>
+    <p>Nettsiden bruker bare måling (Google Analytics og Google Ads) hvis du har godtatt det. Du kan når som helst endre eller trekke samtykket her. Da slettes målingens informasjonskapsler, og du får velge på nytt.</p>
+    <p><button class="btn ghost" type="button" data-consent-reset>Endre samtykke</button></p>
     <h2 class="h-m">Dine rettigheter</h2>
     <p>Du kan be om innsyn, retting eller sletting av opplysningene dine ved å sende en e-post til <a class="textlink" href="mailto:{c["MAIL"]}">{c["MAIL"]}</a>.</p>
   </div>
